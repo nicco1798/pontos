@@ -31,6 +31,35 @@ assets/logo.svg      logo Pontos
 6. Fai commit/push del file aggiornato: il sito online si aggiorna da solo in pochi
    minuti, senza toccare nient'altro.
 
+### Numeri di altri ospedali e centri di riferimento (tag)
+
+Per segnalare un numero che non è interno, aggiungi in una qualsiasi delle colonne
+delle etichette un tag che inizia con `#`:
+
+| Tag | Cosa fa |
+|---|---|
+| `#esterno` | mostra il badge **Esterno** (ospedali limitrofi, altre strutture) |
+| `#riferimento` | mostra il badge **Centro di riferimento** |
+
+Un numero può avere entrambi i tag. Quando nel file c'è almeno un numero con tag,
+sotto la barra di ricerca (e in rubrica) compaiono i filtri **Tutti / Interni /
+Esterni / Centri di riferimento**; "Interni" sono i numeri senza nessuno dei due tag.
+Scegliendo un filtro senza scrivere nulla nella ricerca si vede l'elenco di quella
+categoria. Scrivere "esterno" nella barra di ricerca trova comunque i numeri con
+quel tag. Gli altri tag, scritti con `#`, vengono mostrati come badge così come sono.
+
+### Data di ultimo aggiornamento
+
+In fondo a ogni pagina compare "Ultimo aggiornamento della rubrica: …". La data si
+scrive in una riga speciale di `data.csv` (in qualsiasi punto del file):
+
+```
+#aggiornamento,11/12/2026
+```
+
+Quando modifichi i numeri, ricordati di cambiare anche questa data. Se la riga non c'è,
+la scritta semplicemente non compare.
+
 **Perché CSV e non il file Excel direttamente:** ho scelto questo formato perché è il
 più semplice da mantenere (si esporta da Excel con un clic), pesa pochissimo e il sito
 lo legge in modo affidabile senza bisogno di librerie aggiuntive per interpretare il

@@ -27,6 +27,8 @@
       <input id="search" type="text" placeholder="Cerca per ruolo o reparto… es. anestesista" autocomplete="off" autofocus>
     </div>
 
+    <div id="filters" class="filters" role="group" aria-label="Filtra per tipo di numero" hidden></div>
+
     <a href="rubrica.html" class="btn-rubrica">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -42,7 +44,10 @@
   </section>
 </main>
 
-<footer>Pontos · rubrica telefonica interna</footer>
+<footer>
+  <p id="last-update" class="last-update" hidden></p>
+  <p>Pontos · rubrica telefonica interna</p>
+</footer>
 
 <script src="js/utils.js"></script>
 <script src="js/search.js"></script>

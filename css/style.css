@@ -179,3 +179,41 @@ footer {
   .topbar h1 { font-size: 1.75rem; }
   .number { font-size: 1.2rem; }
 }
+
+/* Filtri (Tutti / Interni / Esterni / Centri di riferimento) */
+.filters {
+  display: flex; flex-wrap: wrap; gap: 0.45rem;
+  justify-content: center; margin-top: 1rem;
+}
+.filters[hidden] { display: none; }
+.filters-page {
+  max-width: 640px; margin: 0 auto 1.25rem; padding: 0 1.25rem;
+}
+.filter-btn {
+  font-family: var(--font-body); font-size: 0.85rem;
+  padding: 0.35rem 0.9rem; cursor: pointer;
+  background: transparent; color: var(--text-muted);
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.filter-btn:hover { color: var(--text); border-color: var(--bronze-bright); }
+.filter-btn[aria-pressed="true"] {
+  background: var(--green-deep); color: var(--text); border-color: var(--green);
+}
+
+/* Badge dei tag (Esterno, Centro di riferimento, ...) */
+.tag {
+  font-size: 0.8rem; padding: 0.22rem 0.6rem; border-radius: 999px;
+  color: var(--bronze-bright); border: 1px solid var(--bronze);
+  background: rgba(192, 138, 62, 0.1);
+}
+.tag-riferimento {
+  background: var(--bronze); color: var(--bg); border-color: var(--bronze);
+  font-weight: 600;
+}
+.result-card.is-external { border-left: 3px solid var(--bronze); }
+
+/* Ultimo aggiornamento */
+footer p { margin: 0.2rem 0; }
+.last-update[hidden] { display: none; }
+.last-update { color: var(--text-muted); font-size: 0.85rem; }

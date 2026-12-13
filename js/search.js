@@ -3,21 +3,27 @@
   const resultsEl = document.getElementById('results');
   const emptyState = document.getElementById('empty-state');
   const noResults = document.getElementById('no-results');
-  const noResultsQuery = document.getElementById('no-results-query');
+  const filtersEl = document.getElementById('filters');
 
   let entries = [];
   let loadError = null;
 
   try {
-    entries = await loadEntries();
+    const data = await loadData();
+    entries = data.entries;
+    showLastUpdate(data.updated);
   } catch (err) {
     loadError = err;
+    filtersEl.hidden = true;
   }
 
   bindCopyButtons(resultsEl);
 
-  function render(rawQuery) {
-    const query = rawQuery.trim();
+  let getFilter = () => 'all';
+
+  function render() {
+    const query = input.value.trim();
+    const filter = getFilter();
 
     if (loadError) {
       resultsEl.innerHTML = '<p class="error">Dati non disponibili: ' +
@@ -28,7 +34,8 @@
       return;
     }
 
-    if (!query) {
+    // nessun testo e nessun filtro: invito a cercare
+    if (!query && filter === 'all') {
       resultsEl.innerHTML = '';
       emptyState.hidden = false;
       noResults.hidden = true;
@@ -37,12 +44,16 @@
     emptyState.hidden = true;
 
     const nq = normalize(query);
-    const matches = entries.filter(e => e.labels.some(l => normalize(l).includes(nq)));
+    const matches = sortEntries(entries.filter(e =>
+      matchesFilter(e, filter) && (!nq || matchesQuery(e, nq))
+    ));
 
     if (!matches.length) {
       resultsEl.innerHTML = '';
       noResults.hidden = false;
-      noResultsQuery.textContent = query;
+      noResults.innerHTML = 'Nessun risultato per «' + escapeHtml(query) + '»' +
+        (filter !== 'all' ? ' con il filtro selezionato' : '') +
+        '. Prova un altro termine oppure consulta la <a href="rubrica.html">rubrica completa</a>.';
       return;
     }
     noResults.hidden = true;
@@ -50,6 +61,10 @@
     resultsEl.innerHTML = matches.map(e => resultCardHTML(e, query)).join('');
   }
 
-  input.addEventListener('input', () => render(input.value));
-  render(input.value || '');
+  if (!loadError) {
+    getFilter = setupFilters(filtersEl, entries, render);
+  }
+
+  input.addEventListener('input', render);
+  render();
 })();
