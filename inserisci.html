@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pontos · Inserisci numero</title>
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <img src="assets/logo.svg" alt="" class="logo">
+  <h1>Inserisci numero</h1>
+  <p class="tagline">Aggiungi un numero alla rubrica</p>
+</header>
+
+<main>
+  <a href="index.html" class="back-link">← Torna alla ricerca</a>
+
+  <form id="add-form" class="add-form" novalidate>
+    <div class="field">
+      <label for="f-number">Numero di telefono</label>
+      <input id="f-number" type="tel" inputmode="tel" autocomplete="off" maxlength="30" placeholder="es. 0332 278111" required>
+      <p id="err-number" class="field-error" hidden></p>
+      <p id="note-dup" class="field-note" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="f-name">Nome</label>
+      <input id="f-name" type="text" autocomplete="off" maxlength="80" placeholder="es. Anestesista, Ambulatorio C, Neonatologia" required>
+      <p id="err-name" class="field-error" hidden></p>
+    </div>
+
+    <div class="field" id="field-code" hidden>
+      <label for="f-code">Codice di accesso</label>
+      <input id="f-code" type="password" autocomplete="off" maxlength="40">
+      <p id="err-code" class="field-error" hidden></p>
+    </div>
+
+    <div class="hp" aria-hidden="true">
+      <label for="f-website">Sito web</label>
+      <input id="f-website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+
+    <fieldset class="field">
+      <legend>Etichetta <span class="optional">(facoltativa)</span></legend>
+      <div id="tag-options" class="tag-options"></div>
+      <p class="field-hint">Si può scegliere solo tra le etichette già esistenti. Lascia vuoto se il numero è interno.</p>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="submit" id="btn-send" class="btn-primary">Aggiungi alla rubrica</button>
+    </div>
+    <p id="send-error" class="field-error" role="alert" hidden></p>
+    <p id="form-hint" class="field-hint"></p>
+  </form>
+
+  <section id="done" class="proposal" aria-live="polite" hidden>
+    <h2 id="done-title" tabindex="-1">Numero aggiunto</h2>
+    <p id="done-msg"></p>
+    <div class="form-actions">
+      <a href="rubrica.html" class="btn-primary">Vai alla rubrica</a>
+      <button type="button" id="btn-again" class="btn-secondary">Inserisci un altro numero</button>
+    </div>
+  </section>
+
+  <section id="result" class="proposal" aria-live="polite" hidden>
+    <h2 id="result-title" tabindex="-1">Proposta pronta</h2>
+    <p id="result-msg"></p>
+    <textarea id="proposal-text" readonly rows="9" aria-label="Testo della proposta"></textarea>
+    <div class="form-actions">
+      <a id="mail-link" class="btn-primary" hidden>Apri email</a>
+      <button type="button" id="btn-copy" class="btn-secondary">Copia testo</button>
+      <button type="button" id="btn-new" class="btn-secondary">Nuova proposta</button>
+    </div>
+    <p id="copy-status" class="field-note" hidden></p>
+  </section>
+</main>
+
+<footer>
+  <p id="last-update" class="last-update" hidden></p>
+  <p id="data-warning" class="data-warning" hidden></p>
+  <p>Pontos · rubrica telefonica interna</p>
+</footer>
+
+<script src="js/utils.js"></script>
+<script src="js/config.js"></script>
+<script src="js/inserisci.js"></script>
+</body>
+</html>

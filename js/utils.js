@@ -14,6 +14,9 @@ const TAG_DEFS = {
   }
 };
 
+// Celle speciali del CSV che non sono etichette: segnano una riga aggiunta dagli utenti
+const USER_MARKERS = ['(utente)', '#utente'];
+
 // Filtri mostrati sotto la barra di ricerca
 const FILTERS = [
   { key: 'all', label: 'Tutti' },
@@ -90,12 +93,62 @@ function formatUpdated(value) {
   return iso ? iso[3] + '/' + iso[2] + '/' + iso[1] : v;
 }
 
-// Carica data.csv e lo trasforma in { entries: [{ number, labels, tags }], updated }
+const AGGIUNTE_TIMEOUT_MS = 8000;
+
+// true se in config.js è stato impostato l'indirizzo del servizio che raccoglie i numeri aggiunti
+function aggiunteConfigurato() {
+  return typeof AGGIUNTE_URL === 'string' && /^https:\/\//i.test(AGGIUNTE_URL.trim());
+}
+
+function aggiunteElencoUrl() {
+  const base = AGGIUNTE_URL.trim();
+  return base + (base.includes('?') ? '&' : '?') + 'azione=elenco';
+}
+
+async function fetchTextWithTimeout(url, ms) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    return await res.text();
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+// Stessa persona/ruolo = stesso numero (a prescindere da spazi) con la stessa prima etichetta
+function entryKey(e) {
+  return digitsOf(e.number) + '|' + normalize(e.labels[0]);
+}
+
+// Carica data.csv e, se configurato, anche i numeri aggiunti dagli utenti.
+// Restituisce { entries, updated, extraError }
 async function loadData() {
-  const res = await fetch(DATA_URL, { cache: 'no-store' });
-  if (!res.ok) throw new Error('impossibile caricare data.csv (' + res.status + ')');
-  const text = await res.text();
-  return parseData(text);
+  const basePromise = (async () => {
+    const res = await fetch(DATA_URL, { cache: 'no-store' });
+    if (!res.ok) throw new Error('impossibile caricare data.csv (' + res.status + ')');
+    return parseData(await res.text());
+  })();
+
+  const extraPromise = aggiunteConfigurato()
+    ? fetchTextWithTimeout(aggiunteElencoUrl(), AGGIUNTE_TIMEOUT_MS)
+        .then(text => ({ data: parseData(text) }))
+        .catch(() => ({ error: true }))
+    : Promise.resolve(null);
+
+  const [base, extra] = await Promise.all([basePromise, extraPromise]);
+
+  const entries = base.entries.slice();
+  if (extra && extra.data) {
+    // se l'admin ha già copiato una riga in data.csv, non la mostro due volte
+    const known = new Set(entries.map(entryKey));
+    extra.data.entries.forEach(e => {
+      const k = entryKey(e);
+      if (!known.has(k)) { known.add(k); entries.push(e); }
+    });
+  }
+  return { entries, updated: base.updated, extraError: !!(extra && extra.error) };
 }
 
 function parseData(text) {
@@ -119,15 +172,19 @@ function parseData(text) {
       const cells = r.slice(1).map(s => s.trim()).filter(Boolean);
       const labels = [];
       const tags = [];
+      let userAdded = false;
       cells.forEach(c => {
-        if (c.startsWith('#')) {
+        if (USER_MARKERS.includes(normalize(c))) {
+          userAdded = true;
+        } else if (c.startsWith('#')) {
           const tag = resolveTag(c);
-          if (tag && !tags.some(t => t.key === tag.key)) tags.push(tag);
+          // #interni è consentito ma non è un badge: i numeri interni sono quelli senza tag esterni
+          if (tag && tag.key !== 'interni' && !tags.some(t => t.key === tag.key)) tags.push(tag);
         } else {
           labels.push(c);
         }
       });
-      return { number: (r[0] || '').trim(), labels, tags };
+      return { number: (r[0] || '').trim(), labels, tags, userAdded };
     })
     .filter(e => e.number && e.labels.length);
 
@@ -181,6 +238,7 @@ function resultCardHTML(entry, query) {
       '<a class="number" href="' + telHref(entry.number) + '">' + escapeHtml(entry.number) + '</a>' +
       '<button class="copy-btn" data-number="' + escapeHtml(entry.number) + '" title="Copia numero" aria-label="Copia numero">⧉</button>' +
     '</div>' +
+    (entry.userAdded ? '<p class="user-added">Aggiunto dagli utenti</p>' : '') +
   '</article>';
 }
 
@@ -241,5 +299,44 @@ function showLastUpdate(updated) {
     el.hidden = false;
   } else {
     el.hidden = true;
+  }
+}
+
+// ---- Funzioni per il modulo "Inserisci numero" ----
+
+// Etichette disponibili: quelle già previste (Esterno, Centro di riferimento)
+// più tutte quelle già usate nel data.csv. Nessuna etichetta nuova può essere creata dagli utenti.
+function availableTags(entries) {
+  const list = Object.entries(TAG_DEFS).map(([key, def]) => ({ key: key, name: def.name }));
+  entries.forEach(e => e.tags.forEach(t => {
+    if (!list.some(x => x.key === t.key)) list.push({ key: t.key, name: t.name });
+  }));
+  return list;
+}
+
+// Solo le cifre di un numero (per riconoscere i duplicati a prescindere da spazi e simboli)
+function digitsOf(number) {
+  return (number || '').replace(/\D/g, '');
+}
+
+// Un campo CSV con virgole o virgolette va racchiuso tra virgolette
+function csvField(value) {
+  return /[",\n]/.test(value) ? '"' + value.replace(/"/g, '""') + '"' : value;
+}
+
+function tagToCsv(tag) {
+  return '#' + tag.key.replace(/\s+/g, '-');
+}
+
+// Data di aggiornamento + eventuale avviso se i numeri aggiunti dagli utenti non sono raggiungibili
+function showFooterInfo(data) {
+  showLastUpdate(data.updated);
+  const warn = document.getElementById('data-warning');
+  if (!warn) return;
+  if (data.extraError) {
+    warn.textContent = 'I numeri aggiunti dagli utenti non sono disponibili al momento.';
+    warn.hidden = false;
+  } else {
+    warn.hidden = true;
   }
 }

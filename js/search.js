@@ -11,7 +11,7 @@
   try {
     const data = await loadData();
     entries = data.entries;
-    showLastUpdate(data.updated);
+    showFooterInfo(data);
   } catch (err) {
     loadError = err;
     filtersEl.hidden = true;

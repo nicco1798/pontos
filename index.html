@@ -29,13 +29,21 @@
 
     <div id="filters" class="filters" role="group" aria-label="Filtra per tipo di numero" hidden></div>
 
-    <a href="rubrica.html" class="btn-rubrica">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-      </svg>
-      Rubrica — elenco completo
-    </a>
+    <div class="quick-links">
+      <a href="rubrica.html" class="btn-rubrica">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        Rubrica — elenco completo
+      </a>
+      <a href="inserisci.html" class="btn-add">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Inserisci numero
+      </a>
+    </div>
 
     <p id="empty-state" class="empty-state">Inizia a digitare per cercare un numero — ad esempio «anestesista», «capo reparto» o «ambulatorio».</p>
     <p id="no-results" class="no-results" hidden>Nessun risultato per «<span id="no-results-query"></span>». Prova un altro termine oppure consulta la <a href="rubrica.html">rubrica completa</a>.</p>
@@ -46,10 +54,12 @@
 
 <footer>
   <p id="last-update" class="last-update" hidden></p>
+  <p id="data-warning" class="data-warning" hidden></p>
   <p>Pontos · rubrica telefonica interna</p>
 </footer>
 
 <script src="js/utils.js"></script>
+<script src="js/config.js"></script>
 <script src="js/search.js"></script>
 </body>
 </html>

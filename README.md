@@ -9,11 +9,15 @@ ruolo o del reparto cercato (es. "anes" trova "Anestesista").
 ```
 index.html        pagina di ricerca (pagina principale)
 rubrica.html       elenco alfabetico completo
+inserisci.html     modulo per aggiungere un nuovo numero
 data.csv            i numeri di telefono — È QUESTO IL FILE DA AGGIORNARE
 css/style.css       grafica
 js/utils.js         funzioni condivise (caricamento e ricerca dei dati)
 js/search.js        logica della pagina di ricerca
 js/rubrica.js        logica della pagina rubrica
+js/inserisci.js      logica del modulo "Inserisci numero"
+js/config.js         impostazioni (indirizzo del servizio per i numeri aggiunti)
+apps-script/Code.gs  script Google che salva i numeri aggiunti dagli utenti
 assets/logo.svg      logo Pontos
 ```
 
@@ -28,7 +32,10 @@ assets/logo.svg      logo Pontos
    virgola) (*.csv)"**, sovrascrivendo `data.csv`.
 5. Se un'etichetta contiene una virgola, lasciala pure così: Excel la racchiuderà tra
    virgolette automaticamente durante l'esportazione CSV.
-6. Fai commit/push del file aggiornato: il sito online si aggiorna da solo in pochi
+6. **Zero iniziale:** i numeri fissi italiani iniziano con 0 e Excel lo cancella se la
+   colonna A è in formato "Generale". Prima di scrivere i numeri, seleziona la colonna A
+   e impostala come **Testo** (Formato celle → Testo).
+7. Fai commit/push del file aggiornato: il sito online si aggiorna da solo in pochi
    minuti, senza toccare nient'altro.
 
 ### Numeri di altri ospedali e centri di riferimento (tag)
@@ -59,6 +66,120 @@ scrive in una riga speciale di `data.csv` (in qualsiasi punto del file):
 
 Quando modifichi i numeri, ricordati di cambiare anche questa data. Se la riga non c'è,
 la scritta semplicemente non compare.
+
+### Inserisci numero (numeri aggiunti dagli utenti)
+
+Dalla pagina di ricerca il bottone **Inserisci numero** apre un modulo con tre campi:
+numero, nome ed etichetta facoltativa. Le etichette offerte sono solo quelle esistenti
+(Esterno, Centro di riferimento e le altre già usate in `data.csv`): gli utenti non
+possono crearne di nuove.
+
+Il numero inserito **compare subito in rubrica per tutti**, con sotto la scritta in
+corsivo *Aggiunto dagli utenti*. Il sito da solo non può scrivere in `data.csv` (è un file
+della repository), quindi i numeri aggiunti vengono salvati in un **Foglio Google**
+gratuito, tramite un piccolo script (`apps-script/Code.gs`). Il sito legge `data.csv` e
+quel foglio e li unisce.
+
+**Configurazione (una volta sola, circa 10 minuti, serve un account Google personale):**
+
+1. Crea un nuovo **Foglio Google** (puoi chiamarlo "Pontos aggiunte").
+2. Menu **Estensioni → Apps Script**. Cancella il codice di esempio e incolla il
+   contenuto di `apps-script/Code.gs`. Salva.
+3. Dal menu delle funzioni in alto scegli `inizializza` e premi **Esegui**. Google chiederà
+   i permessi: concedili (la schermata "app non verificata" è normale per i propri script:
+   *Avanzate → Vai a… (non sicuro)*). Nel foglio comparirà la scheda **Aggiunte**.
+4. **Distribuisci → Nuova distribuzione →** tipo **App web**. Imposta *Esegui come:* **Me** e
+   *Chi può accedere:* **Chiunque**. Premi Distribuisci e copia l'indirizzo che finisce
+   con `/exec`.
+5. Apri `js/config.js` e incolla l'indirizzo in `AGGIUNTE_URL`. Fai push: da quel momento il
+   modulo salva davvero.
+
+Se modifichi lo script in futuro, devi fare **Distribuisci → Gestisci distribuzioni →
+modifica → Nuova versione**, altrimenti il sito continua a usare la versione vecchia.
+
+**Cosa trovi nel foglio e come riportarlo in `data.csv`:**
+
+- Ogni numero aggiunto è una riga della scheda *Aggiunte*, con la colonna **Origine**
+  uguale a `(utente)`.
+- Per avere le righe già nel formato di `data.csv`, apri nel browser
+  `IL-TUO-INDIRIZZO/exec?azione=elenco`: vedrai un testo del tipo
+  `0332278111,Guardia medica,#interni,(utente)` da copiare in fondo a `data.csv`
+  (con il Blocco note). Il sito non mostra due volte lo stesso numero con lo stesso nome,
+  quindi puoi poi cancellare le righe dal foglio quando vuoi.
+- `(utente)` (oppure `#utente`) è la casella che segna una riga come aggiunta dagli
+  utenti: finché c'è, sotto la scheda compare "Aggiunto dagli utenti". Quando hai
+  verificato il numero, cancella `(utente)` dalla riga di `data.csv` e la scritta sparisce.
+- `#interni` è accettato per indicare un numero interno; non mostra nessun badge.
+- Per **togliere** un numero sbagliato aggiunto da un utente basta cancellare la sua riga
+  nel foglio: sparisce subito dalla rubrica.
+
+**Scrittura automatica in `data.csv` su GitHub (facoltativa):**
+
+Con questa opzione ogni numero aggiunto viene scritto anche in fondo a `data.csv`, già con
+`(utente)`, senza che tu debba copiare niente. Il numero resta comunque visibile subito
+dal foglio: la rubrica online su GitHub Pages si aggiorna dopo circa 1-2 minuti, e quando
+succede il sito non mostra il numero due volte.
+
+1. Su GitHub: foto profilo → **Settings → Developer settings → Personal access tokens →
+   Fine-grained tokens → Generate new token**.
+   - *Repository access:* **Only select repositories** → scegli solo la repository di Pontos.
+   - *Repository permissions:* **Contents → Read and write** (nessun altro permesso).
+   - *Expiration:* scegli una scadenza e segnala la data sul calendario: da quel giorno il
+     token smette di funzionare e va rifatto.
+   - Genera e **copia il token** (inizia con `github_pat_`): lo vedi una volta sola.
+2. In Apps Script: **Impostazioni progetto** (ingranaggio) → **Proprietà dello script →
+   Aggiungi proprietà**:
+
+   | Nome | Valore |
+   |---|---|
+   | `GITHUB_TOKEN` | il token copiato |
+   | `GITHUB_REPO` | `tuoutente/nome-repo` |
+   | `GITHUB_BRANCH` | facoltativo: il ramo (se vuoto usa quello principale) |
+   | `GITHUB_FILE` | facoltativo: se vuoto usa `data.csv` |
+
+3. Incolla la versione aggiornata di `apps-script/Code.gs`, salva, esegui `inizializza`
+   e pubblica una **nuova versione** (Distribuisci → Gestisci distribuzioni → matita →
+   Nuova versione).
+4. Prova: aggiungi un numero dal modulo. Dopo pochi secondi in GitHub compare un commit
+   "Pontos: numero aggiunto da un utente" e la riga in fondo a `data.csv`.
+
+Da sapere:
+
+- Il token **non va mai scritto** nei file della repository (sono pubblici): resta solo
+  nelle Proprietà dello script. Con quel permesso chi lo possedesse potrebbe modificare i
+  file della repository, quindi proteggi l'account Google con la verifica in due passaggi e
+  non condividere il progetto Apps Script.
+- Se la scrittura su GitHub non riesce (token scaduto, GitHub non raggiungibile), il numero
+  non si perde: resta nel foglio e in rubrica, e nella colonna **Su GitHub** compare `no`.
+  Sistemato il problema, esegui `riprovaGitHub` dall'editor di Apps Script e le righe
+  mancanti vengono scritte.
+- **Prima di modificare `data.csv` sul tuo PC, scarica sempre l'ultima versione da GitHub**
+  (oppure modificalo direttamente su github.com). Se carichi una copia vecchia, cancelli le
+  righe aggiunte nel frattempo dallo script: restano visibili dal foglio, ma non sono più nel
+  file.
+- La data `#aggiornamento` non cambia da sola quando si aggiunge un numero: la aggiorni tu
+  quando ritocchi la rubrica.
+
+**Protezioni contro gli abusi** (il sito è pubblico, quindi chiunque ne conosca l'indirizzo
+può provare a scrivere):
+
+- lo script ricontrolla tutto lato server: numero valido, nome ripulito, solo le etichette
+  elencate in `ETICHETTE_AMMESSE` (in cima a `Code.gs`: se crei una nuova etichetta e vuoi
+  che gli utenti possano scegliere anche quella, aggiungila lì);
+- massimo 30 aggiunte all'ora e 500 righe in totale (modificabili in `Code.gs`);
+- un campo invisibile blocca molti programmi automatici;
+- **codice di accesso (consigliato)**: nello script apri *Impostazioni progetto →
+  Proprietà dello script → Aggiungi proprietà*, nome `CODICE`, valore a tua scelta. Poi in
+  `js/config.js` metti `RICHIEDI_CODICE = true` e comunica il codice al personale: il
+  modulo lo chiederà e senza codice lo script rifiuta le aggiunte.
+
+Se `AGGIUNTE_URL` resta vuoto, il modulo funziona in modalità di riserva: non salva nulla
+in rubrica, ma prepara una proposta da inviare via email (con `PROPOSTE_EMAIL`) o da
+copiare a mano.
+
+Nota: se il servizio Google non risponde, la rubrica continua a funzionare con `data.csv`
+e in fondo alla pagina compare l'avviso che i numeri aggiunti dagli utenti non sono
+disponibili.
 
 **Perché CSV e non il file Excel direttamente:** ho scelto questo formato perché è il
 più semplice da mantenere (si esporta da Excel con un clic), pesa pochissimo e il sito

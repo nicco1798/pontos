@@ -7,7 +7,7 @@
   try {
     const data = await loadData();
     entries = data.entries;
-    showLastUpdate(data.updated);
+    showFooterInfo(data);
   } catch (err) {
     filtersEl.hidden = true;
     listEl.innerHTML = '<p class="error">Dati non disponibili: ' +
