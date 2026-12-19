@@ -1,244 +1,244 @@
-﻿4389,Endocrino,ambulatorio endocrino, ambulatorio c;;;;;;
-4389,Urologi, nefrologi, reumatologi, ambulatorio B;;;;;;
-4207,gastroenterologia,allergologia, ambulatorio A;;;;;;
-4345,sonno, pneumologia, ambulatorio SIDS, SIDS;;;;;;
-4277,gentilino;;;;;;
-4392,ambulatorio chirurghi 1;;;;;;
-4226,ambulatorio chirurghi 2;;;;;;
-2602,audio1;;;;;;
-2203,audio2;;;;;;
-2397,audio3;;;;;;
-0332278591,audiovestibologi;;;;;;
-2545,ambulanze1;;;;;;
-2546,ambulanza2;;;;;;
-2620,ambulanze3;;;;;;
-0257995133,laboratorio Buzzi;;;;;;
-025799448,laboratorio buzzi 2;;;;;;
-0257995419,segreteria laboratorio buzzi;;;;;;
-61649,chirurgia reparto;;;;;;
-61757,chirurgia sala;;;;;;
-61646,anestesisti,rianimatori,cicalino anestesista;;;;;;
-0266101029,CAV;;;;;;
-4459,ambulatorio cardio;;;;;;
-61422,cicalino cardiologia,cardiologia;;;;;;
-4208,segreteria cardiologia;;;;;;
-4237,DH studio medici, DH;;;;;;
-4331,ambulatorio DH, DH, ematologia ped;;;;;;
-4312,DH, infermiere DH;;;;;;
-4329,DH,DH marinoni, marinoni;;;;;;
-2308,DEXA1;;;;;;
-2772,DEXA2;;;;;;
-2244,dermatologia;;;;;;
-61513,emostasi, ambulatorio emostasi;;;;;;
-4469,sala eco1;;;;;;
-4363,sala eco2;;;;;;
-4326,EEG,tecnici EEG;;;;;;
-4415,FKT, fisioterapisti;;;;;;
-61510,fisiatra,fisiatria;;;;;;
-61973,ginecologia, cicalino ginecologia;;;;;;
-3007,genetica;;;;;;
-0332393060,genetica2;;;;;;
-4231,giovanna,segreteria pediatria;;;;;;
-2435,laboratorio,microbiologia;;;;;;
-3003,laboratorio microbiologia;;;;;;
-3004,laboratorio chimica-fisica;;;;;;
-3002,emocromo;;;;;;
-3216,emocromo,laboratorio;;;;;;
-3000,laboratorio sierologie;;;;;;
-0332270635,laboratorio tossicologia;;;;;;
-3312301277,laboratorio ?;;;;;;
-0315859420,ambulatorio maxillo-facciale como;;;;;;
-3709,medicina nucleare;;;;;;
-4410,NPI,Neuropsichiatria1;;;;;;
-4411,NPI,Neuropsichiatria2;;;;;;
-4412,NPI,Neuropsichiatria3;;;;;;
-4250,infermiere NPI, ring NPI;;;;;;
-4457,neonatologia ring;;;;;;
-61835,cicalino neonatologo, neonatologo;;;;;;
-4271,nido;;;;;;
-4417,sala parto,parto;;;;;;
-4420,TIN,terapia intensiva neonatale;;;;;;
-4424,ambulatorio neonatologia;;;;;;
-61836,NCH,neurochirurgo;;;;;;
-61611,neuroradiologo,neuroradiologia;;;;;;
-4415,ambulatorio quadrelli;;;;;;
-61553,ORL,otorinolaringoiatra;;;;;;
-2185,ambulatorio ortopedia1;;;;;;
-4359,ambulatorio ortopedia2;;;;;;
-4499,oculistica ambulatorio1;;;;;;
-4498,oculistica ambulatorio2;;;;;;
-4240,ostetricia;;;;;;
-61319,cicalino ortopedico;;;;;;
-4611,odontologia velate1,dentista1;;;;;;
-4644,odontologia velate2,dentista2;;;;;;
-4643,odontologia velate3,denstista3;;;;;;
-61606,pediatria,cicalino pediatria;;;;;;
-4390, ring pediatria1;;;;;;
-4396,ring pediatria2;;;;;;
-4247,sala medici pediatria,studio medici pediatria;;;;;;
-4241,sala medici pediatria,studio medici pediatria;;;;;;
-4246,cucina pediatria;;;;;;
-4229,caposala pediatria;;;;;;
-0332299219,fax ponte;;;;;;
-4400,triage ponte;;;;;;
-4365,sala medici psp1;;;;;;
-4419,sala medici psp2;;;;;;
-61424,cicalino psp pediatria;;;;;;
-61598,cicalino tecnico radiologia,tecnico,Rx;;;;;;
-61619,radiologo,cicalino radiologo;;;;;;
-4257,segreteria radiologia;;;;;;
-4363,sala radiologia1;;;;;;
-4470,sala radiologia2;;;;;;
-4467,sala radiologia3;;;;;;
-4228,sala radiologia3;;;;;;
-2356,RMN encefalo, neurologia RMN;;;;;;
-3484,RMN encefalo, neurologia RMN2;;;;;;
-2353,RMN;;;;;;
-3487,RMN2;;;;;;
-3705,de palma nucleare;;;;;;
-4413,TIP,terapia intensiva pediatrica;;;;;;
-2420,trasfusionale,emobanca,trasfusioni;;;;;;
-4235,TC ponte, TAC ponte;;;;;;
-3357104842,tecnico riparatore, tuttofare;;;;;;
-3839,vulnologhe, vulvologia,lesioni difficili;;;;;;
-62000, Cicalino Adulto (S. Parto);;;;;;
-61646, Cicalino Pediatrico (TIP);;;;;;
-61516, Dr. Ambrosoli;;;;;;
-4287, Studio Direttore,#PS PEDIATRICO;;;;;;
-4302, Coordinatore,#PS PEDIATRICO;;;;;;
-4360, Sala Visita 1,#PS PEDIATRICO;;;;;;
-4350, Sala Visita 2,#PS PEDIATRICO;;;;;;
-4419, Sala Visita 3,#PS PEDIATRICO;;;;;;
-4365, Sala Visita 4,#PS PEDIATRICO;;;;;;
-4373, Emergency Room,#PS PEDIATRICO;;;;;;
-4400, Triage,#PS PEDIATRICO;;;;;;,#PS PEDIATRICO
-4379, Ring Obi,#PS PEDIATRICO;;;;;;,#PS OSTETRICO
-4311, Cucina,#PS PEDIATRICO;;;;;;,#SALA PARTO
-4347, Locale Farmacia,#PS PEDIATRICO;;;;;;,#TIN-NEO
-61424, Cicalino PS pediatrico,#PS PEDIATRICO;;;;;;,#PEDIATRIA
-4473, Triage PS ostetrico,#PS OSTETRICO;;;;;;,#CH pediatrica
-4212, Sala 1 PS ostetrico ,#PS OSTETRICO;;;;;;,#NPI
-4213, Sala 2 PS ostetrico,#PS OSTETRICO;;;;;;,#DH
-61973, Cicalino PS ostetrico,#PS OSTETRICO;;;;;;,#DH GINECO
-4357, Prericovero Ginecologico,#PS OSTETRICO;;;;;;,#GINECO
-4383, Coordinatore,#SALA PARTO;;;;;;,#RADIO
-4417, Guardia Ostetrica,#SALA PARTO;;;;;;,#ASSISTENZA/AMMINISTRATIVI
-4271, NIDO,#TIN-NEO;;;;;;
-4374, Sala Dimissioni NIDO,#TIN-NEO;;;;;;
-4259, Coordinatore neonato,#TIN-NEO;;;;;;
-4420, Ring TIN,#TIN-NEO;;;;;;
-4457, Ring Neonatologia,#TIN-NEO;;;;;;
-4236, Studio Medico1,#TIN-NEO;;;;;;
-4247, Studio Medico2,#TIN-NEO;;;;;;
-4232, Studio Medico3,#TIN-NEO;;;;;;
-4252, Studio Medico4,#TIN-NEO;;;;;;
-4264, Studio Medico5,#TIN-NEO;;;;;;
-4266, Medico di Guardia,#TIN-NEO;;;;;;
-61835, Cicalino Neonatologo,#TIN-NEO;;;;;;
-4262, Accoglienza,#TIN-NEO;;;;;;
-4229, Coordinatore,#PEDIATRIA;;;;;;
-4390, Ring Med (Camere da 1 a 21),#PEDIATRIA;;;;;;
-4396, Ring Ch (Camere da 22 a 33),#PEDIATRIA;;;;;;
-4253, Studio Medico,#PEDIATRIA;;;;;;
-4247, Studio Medico,#PEDIATRIA;;;;;;
-4427, Sala Visita,#PEDIATRIA;;;;;;
-4428, Sala Visita,#PEDIATRIA;;;;;;
-4241, Specializzandi,#PEDIATRIA;;;;;;
-4347, Specializzandi,#PEDIATRIA;;;;;;
-4246, Cucina pedia,#PEDIATRIA;;;;;;
-61606, Cicalino Pediatrico,#PEDIATRIA;;;;;;
-61521, Cicalino OSS pedia,#PEDIATRIA;;;;;;
-4341, Prericovero Pediatrico,#PEDIATRIA;;;;;;
-4260, Segreteria urologia;;;;;;
-4227, Segreteria urologia;;;;;;
-4280, Studio urologi;;;;;;
-4362, Ambulatorio urologi;;;;;;
-4277, Studio responsabile chirurgia ,#CH pediatrica;;;;;;
-61757, Chirurgo pediatrico di guardia,#CH pediatrica;;;;;;
-61649, Chirurgo di reparto,#CH pediatrica;;;;;;
-4392, Ambulatorio chirurgia ,#CH pediatrica;;;;;;
-4226, Studio ch pediatrici 1,#CH pediatrica;;;;;;
-4251, Studio ch pediatrici 2 ,#CH pediatrica;;;;;;
-4301, Coordinatore sala operatoria;;;;;;
-4328, Coordinatore sala operatoria;;;;;;
-4310, Corridoio sala operatoria;;;;;;
-4458, Coordinatore cardiologia ped;;;;;;
-4208, Segreteria cardiologia ped;;;;;;
-4234, Studio cardiologi ped;;;;;;
-4211, Coordinatore NPI,#NPI;;;;;;
-4250, Ring Inf NPI,#NPI;;;;;;
-4290, Studio Medico NPI ,#NPI;;;;;;
-4225, Cucina NPI,#NPI;;;;;;
-4200, Infermieri NPI,#NPI;;;;;;
-4411, Segreteria NPI,#NPI;;;;;;
-4410, Accettazione NPI,#NPI;;;;;;
-4326, Sala EEG,#NPI;;;;;;
-4319, Coordinatore DH,#DH;;;;;;
-4312, Infermieri DH,#DH;;;;;;
-4237, Studio Medico DH,#DH;;;;;;
-4331, Sala Visita DH,#DH;;;;;;
-4239, Accettazione DH,#DH;;;;;;
-4267, Cucina DH,#DH;;;;;;
-4329, Studio responsabile DH,#DH;;;;;;
-4370, Coordinatore OSTETRICIA FISIO;;;;;;
-4434, Studio Medici OSTETRICIA FISIO;;;;;;
-4240, Studio Ostetriche;;;;;;
-4170, Cucina OSTETRICIA FISIO;;;;;;
-4383, Coordinatore OSTETRICIA PATOLOGICA;;;;;;
-4308, Studio Medici OSTETRICIA PATOLOGICA;;;;;;
-4268, Cucina OSTETRICIA PATOLOGICA;;;;;;
-4426, Infermieri DH gineco,#DH GINECO;;;;;;
-4321, Studio Medico DH gineco,#DH GINECO;;;;;;
-4323, Sala Visita DH gineco,#DH GINECO;;;;;;
-4210, Segreteria DH gineco,#DH GINECO;;;;;;
-4268, Cucina DH gineco,#DH GINECO;;;;;;
-4254, Coordinatore gineco,#GINECO;;;;;;
-4364, Infermieri gineco,#GINECO;;;;;;
-4368,studio medici gineco,#GINECO;;;;;;
-4390, Segreteria gineco,#GINECO;;;;;;
-4367, Cucina gineco,#GINECO;;;;;;
-4393, Coordinatore RADIO,#RADIO;;;;;;
-0332 299393, Radiologia,#RADIO;;;;;;
-4257, Accettazione RADIO,#RADIO;;;;;;
-4469, ECO 1 Esterni Scoiattolo,#RADIO;;;;;;
-4380, ECO 2 Interni Pinguino,#RADIO;;;;;;
-61619, ECO 2 Interni Pinguino,#RADIO;;;;;;
-4363, ECO 2 Interni Pinguino,#RADIO;;;;;;
-4228, Sala 3 radio,#RADIO;;;;;;
-4467, Sala TAC,#RADIO;;;;;;
-4457, Sala RX Villa,#RADIO;;;;;;
-4467, Sala RX Opera,#RADIO;;;;;;
-4252, Sala RX Fuji,#RADIO;;;;;;
-4228, Refertazione TC,#RADIO;;;;;;
-4363, Refertazione RX,#RADIO;;;;;;
-61598, Cicalino TSRM,#RADIO;;;;;;
-61619, Cicalino Radiologo,#RADIO;;;;;;
-4470, RNM,#RADIO;;;;;;
-3482, Amministratore di Sistema,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-61496, Cicalino assistenza,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-393 834 0407, cellulare assistenza,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4272, CUP,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4201, Direzione Medica,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4203, Archivio,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4288, Archivio,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4324, Dietista,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4333, Assistente Sociale,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4297, NIC,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4556, DAPSS – Coord. Trasversale H. Del Ponte,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4334, DAPSS – Gestore H. Del Ponte,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-61512, Servizio assistenza informatica,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-340 2411803, Gianluca – Referente manutenzione/pulizie,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-044 5500 404, Call Center GEMMO,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-61636, CM Service,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-334 317 7152, CM Service,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4206, Portineria,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-342 060 9595, Cell. Allarmi,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-800 353 398, REHIP,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4332, Mensa,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-61553,Cicalino otorino;;;;;;
-2474,studio ortopedico ped;;;;;;
-4442,cordinatore ottagono,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4446,Accettazione ottagono,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4999,emergenza in caso d'incendio,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-4460,centro gestione emergenze,#ASSISTENZA/AMMINISTRATIVI;;;;;;
-3341517892, emergenze gas medicali,#ASSISTENZA/AMMINISTRATIVI;;;;;;
+﻿4389,Endocrino,ambulatorio endocrino, ambulatorio c
+4389,Urologi, nefrologi, reumatologi, ambulatorio B
+4207,gastroenterologia,allergologia, ambulatorio A
+4345,sonno, pneumologia, ambulatorio SIDS, SIDS
+4277,gentilino
+4392,ambulatorio chirurghi 1
+4226,ambulatorio chirurghi 2
+2602,audio1
+2203,audio2
+2397,audio3
+0332278591,audiovestibologi
+2545,ambulanze1
+2546,ambulanza2
+2620,ambulanze3
+0257995133,laboratorio Buzzi
+025799448,laboratorio buzzi 2
+0257995419,segreteria laboratorio buzzi
+61649,chirurgia reparto
+61757,chirurgia sala
+61646,anestesisti,rianimatori,cicalino anestesista
+0266101029,CAV
+4459,ambulatorio cardio
+61422,cicalino cardiologia,cardiologia
+4208,segreteria cardiologia
+4237,DH studio medici, DH
+4331,ambulatorio DH, DH, ematologia ped
+4312,DH, infermiere DH
+4329,DH,DH marinoni, marinoni
+2308,DEXA1
+2772,DEXA2
+2244,dermatologia
+61513,emostasi, ambulatorio emostasi
+4469,sala eco1
+4363,sala eco2
+4326,EEG,tecnici EEG
+4415,FKT, fisioterapisti
+61510,fisiatra,fisiatria
+61973,ginecologia, cicalino ginecologia
+3007,genetica
+0332393060,genetica2
+4231,giovanna,segreteria pediatria
+2435,laboratorio,microbiologia
+3003,laboratorio microbiologia
+3004,laboratorio chimica-fisica
+3002,emocromo
+3216,emocromo,laboratorio
+3000,laboratorio sierologie
+0332270635,laboratorio tossicologia
+3312301277,laboratorio ?
+0315859420,ambulatorio maxillo-facciale como
+3709,medicina nucleare
+4410,NPI,Neuropsichiatria1
+4411,NPI,Neuropsichiatria2
+4412,NPI,Neuropsichiatria3
+4250,infermiere NPI, ring NPI
+4457,neonatologia ring
+61835,cicalino neonatologo, neonatologo
+4271,nido
+4417,sala parto,parto
+4420,TIN,terapia intensiva neonatale
+4424,ambulatorio neonatologia
+61836,NCH,neurochirurgo
+61611,neuroradiologo,neuroradiologia
+4415,ambulatorio quadrelli
+61553,ORL,otorinolaringoiatra
+2185,ambulatorio ortopedia1
+4359,ambulatorio ortopedia2
+4499,oculistica ambulatorio1
+4498,oculistica ambulatorio2
+4240,ostetricia
+61319,cicalino ortopedico
+4611,odontologia velate1,dentista1
+4644,odontologia velate2,dentista2
+4643,odontologia velate3,denstista3
+61606,pediatria,cicalino pediatria
+4390, ring pediatria1
+4396,ring pediatria2
+4247,sala medici pediatria,studio medici pediatria
+4241,sala medici pediatria,studio medici pediatria
+4246,cucina pediatria
+4229,caposala pediatria
+0332299219,fax ponte
+4400,triage ponte
+4365,sala medici psp1
+4419,sala medici psp2
+61424,cicalino psp pediatria
+61598,cicalino tecnico radiologia,tecnico,Rx
+61619,radiologo,cicalino radiologo
+4257,segreteria radiologia
+4363,sala radiologia1
+4470,sala radiologia2
+4467,sala radiologia3
+4228,sala radiologia3
+2356,RMN encefalo, neurologia RMN
+3484,RMN encefalo, neurologia RMN2
+2353,RMN
+3487,RMN2
+3705,de palma nucleare
+4413,TIP,terapia intensiva pediatrica
+2420,trasfusionale,emobanca,trasfusioni
+4235,TC ponte, TAC ponte
+3357104842,tecnico riparatore, tuttofare
+3839,vulnologhe, vulvologia,lesioni difficili
+62000, Cicalino Adulto (S. Parto)
+61646, Cicalino Pediatrico (TIP)
+61516, Dr. Ambrosoli
+4287, Studio Direttore,#PS PEDIATRICO
+4302, Coordinatore,#PS PEDIATRICO
+4360, Sala Visita 1,#PS PEDIATRICO
+4350, Sala Visita 2,#PS PEDIATRICO
+4419, Sala Visita 3,#PS PEDIATRICO
+4365, Sala Visita 4,#PS PEDIATRICO
+4373, Emergency Room,#PS PEDIATRICO
+4400, Triage,#PS PEDIATRICO
+4379, Ring Obi,#PS PEDIATRICO
+4311, Cucina,#PS PEDIATRICO
+4347, Locale Farmacia,#PS PEDIATRICO
+61424, Cicalino PS pediatrico,#PS PEDIATRICO
+4473, Triage PS ostetrico,#PS OSTETRICO
+4212, Sala 1 PS ostetrico ,#PS OSTETRICO
+4213, Sala 2 PS ostetrico,#PS OSTETRICO
+61973, Cicalino PS ostetrico,#PS OSTETRICO
+4357, Prericovero Ginecologico,#PS OSTETRICO
+4383, Coordinatore,#SALA PARTO
+4417, Guardia Ostetrica,#SALA PARTO
+4271, NIDO,#TIN-NEO
+4374, Sala Dimissioni NIDO,#TIN-NEO
+4259, Coordinatore neonato,#TIN-NEO
+4420, Ring TIN,#TIN-NEO
+4457, Ring Neonatologia,#TIN-NEO
+4236, Studio Medico1,#TIN-NEO
+4247, Studio Medico2,#TIN-NEO
+4232, Studio Medico3,#TIN-NEO
+4252, Studio Medico4,#TIN-NEO
+4264, Studio Medico5,#TIN-NEO
+4266, Medico di Guardia,#TIN-NEO
+61835, Cicalino Neonatologo,#TIN-NEO
+4262, Accoglienza,#TIN-NEO
+4229, Coordinatore,#PEDIATRIA
+4390, Ring Med (Camere da 1 a 21),#PEDIATRIA
+4396, Ring Ch (Camere da 22 a 33),#PEDIATRIA
+4253, Studio Medico,#PEDIATRIA
+4247, Studio Medico,#PEDIATRIA
+4427, Sala Visita,#PEDIATRIA
+4428, Sala Visita,#PEDIATRIA
+4241, Specializzandi,#PEDIATRIA
+4347, Specializzandi,#PEDIATRIA
+4246, Cucina pedia,#PEDIATRIA
+61606, Cicalino Pediatrico,#PEDIATRIA
+61521, Cicalino OSS pedia,#PEDIATRIA
+4341, Prericovero Pediatrico,#PEDIATRIA
+4260, Segreteria urologia
+4227, Segreteria urologia
+4280, Studio urologi
+4362, Ambulatorio urologi
+4277, Studio responsabile chirurgia ,#CH pediatrica
+61757, Chirurgo pediatrico di guardia,#CH pediatrica
+61649, Chirurgo di reparto,#CH pediatrica
+4392, Ambulatorio chirurgia ,#CH pediatrica
+4226, Studio ch pediatrici 1,#CH pediatrica
+4251, Studio ch pediatrici 2 ,#CH pediatrica
+4301, Coordinatore sala operatoria
+4328, Coordinatore sala operatoria
+4310, Corridoio sala operatoria
+4458, Coordinatore cardiologia ped
+4208, Segreteria cardiologia ped
+4234, Studio cardiologi ped
+4211, Coordinatore NPI,#NPI
+4250, Ring Inf NPI,#NPI
+4290, Studio Medico NPI ,#NPI
+4225, Cucina NPI,#NPI
+4200, Infermieri NPI,#NPI
+4411, Segreteria NPI,#NPI
+4410, Accettazione NPI,#NPI
+4326, Sala EEG,#NPI
+4319, Coordinatore DH,#DH
+4312, Infermieri DH,#DH
+4237, Studio Medico DH,#DH
+4331, Sala Visita DH,#DH
+4239, Accettazione DH,#DH
+4267, Cucina DH,#DH
+4329, Studio responsabile DH,#DH
+4370, Coordinatore OSTETRICIA FISIO
+4434, Studio Medici OSTETRICIA FISIO
+4240, Studio Ostetriche
+4170, Cucina OSTETRICIA FISIO
+4383, Coordinatore OSTETRICIA PATOLOGICA
+4308, Studio Medici OSTETRICIA PATOLOGICA
+4268, Cucina OSTETRICIA PATOLOGICA
+4426, Infermieri DH gineco,#DH GINECO
+4321, Studio Medico DH gineco,#DH GINECO
+4323, Sala Visita DH gineco,#DH GINECO
+4210, Segreteria DH gineco,#DH GINECO
+4268, Cucina DH gineco,#DH GINECO
+4254, Coordinatore gineco,#GINECO
+4364, Infermieri gineco,#GINECO
+4368,studio medici gineco,#GINECO
+4390, Segreteria gineco,#GINECO
+4367, Cucina gineco,#GINECO
+4393, Coordinatore RADIO,#RADIO
+0332 299393, Radiologia,#RADIO
+4257, Accettazione RADIO,#RADIO
+4469, ECO 1 Esterni Scoiattolo,#RADIO
+4380, ECO 2 Interni Pinguino,#RADIO
+61619, ECO 2 Interni Pinguino,#RADIO
+4363, ECO 2 Interni Pinguino,#RADIO
+4228, Sala 3 radio,#RADIO
+4467, Sala TAC,#RADIO
+4457, Sala RX Villa,#RADIO
+4467, Sala RX Opera,#RADIO
+4252, Sala RX Fuji,#RADIO
+4228, Refertazione TC,#RADIO
+4363, Refertazione RX,#RADIO
+61598, Cicalino TSRM,#RADIO
+61619, Cicalino Radiologo,#RADIO
+4470, RNM,#RADIO
+3482, Amministratore di Sistema,#ASSISTENZA/AMMINISTRATIVI
+61496, Cicalino assistenza,#ASSISTENZA/AMMINISTRATIVI
+393 834 0407, cellulare assistenza,#ASSISTENZA/AMMINISTRATIVI
+4272, CUP,#ASSISTENZA/AMMINISTRATIVI
+4201, Direzione Medica,#ASSISTENZA/AMMINISTRATIVI
+4203, Archivio,#ASSISTENZA/AMMINISTRATIVI
+4288, Archivio,#ASSISTENZA/AMMINISTRATIVI
+4324, Dietista,#ASSISTENZA/AMMINISTRATIVI
+4333, Assistente Sociale,#ASSISTENZA/AMMINISTRATIVI
+4297, NIC,#ASSISTENZA/AMMINISTRATIVI
+4556, DAPSS – Coord. Trasversale H. Del Ponte,#ASSISTENZA/AMMINISTRATIVI
+4334, DAPSS – Gestore H. Del Ponte,#ASSISTENZA/AMMINISTRATIVI
+61512, Servizio assistenza informatica,#ASSISTENZA/AMMINISTRATIVI
+340 2411803, Gianluca – Referente manutenzione/pulizie,#ASSISTENZA/AMMINISTRATIVI
+044 5500 404, Call Center GEMMO,#ASSISTENZA/AMMINISTRATIVI
+61636, CM Service,#ASSISTENZA/AMMINISTRATIVI
+334 317 7152, CM Service,#ASSISTENZA/AMMINISTRATIVI
+4206, Portineria,#ASSISTENZA/AMMINISTRATIVI
+342 060 9595, Cell. Allarmi,#ASSISTENZA/AMMINISTRATIVI
+800 353 398, REHIP,#ASSISTENZA/AMMINISTRATIVI
+4332, Mensa,#ASSISTENZA/AMMINISTRATIVI
+61553,Cicalino otorino
+2474,studio ortopedico ped
+4442,cordinatore ottagono,#ASSISTENZA/AMMINISTRATIVI
+4446,Accettazione ottagono,#ASSISTENZA/AMMINISTRATIVI
+4999,emergenza in caso d'incendio,#ASSISTENZA/AMMINISTRATIVI
+4460,centro gestione emergenze,#ASSISTENZA/AMMINISTRATIVI
+3341517892, emergenze gas medicali,#ASSISTENZA/AMMINISTRATIVI
