@@ -12,9 +12,9 @@
 2545,ambulanze1
 2546,ambulanza2
 2620,ambulanze3
-0257995133,laboratorio Buzzi,#esterni
-025799448,laboratorio buzzi 2,#esterni
-0257995419,segreteria laboratorio buzzi,#esterni
+0257995133,laboratorio Buzzi
+025799448,laboratorio buzzi 2
+0257995419,segreteria laboratorio buzzi
 61649,chirurgia reparto
 61757,chirurgia sala
 61646,anestesisti,rianimatori,cicalino anestesista
@@ -242,3 +242,56 @@
 4999,emergenza in caso d'incendio,#ASSISTENZA/AMMINISTRATIVI
 4460,centro gestione emergenze,#ASSISTENZA/AMMINISTRATIVI
 3341517892, emergenze gas medicali,#ASSISTENZA/AMMINISTRATIVI
+02 5503 2349,Policlinico De Marchi PS pediatrico,#esterni
+02 5503 1,Policlinico centralino,#esterni
+02 6444 2432,Niguarda PS pediatrico,#esterni
+02 4022 2907,San Carlo PS pediatrico,#esterni
+02 4022 2936,San Carlo PS pediatrico,#esterni
+02 4022 2873,San Carlo pediatria segreteria,#esterni
+02 6363 2480,Fatebenefratelli Casa Pediatrica,#esterni
+02 6363 1,Buzzi centralino,#esterni
+02 5799 5433,Buzzi neurologia pediatrica segreteria,#esterni
+035 267 3856,Papa Giovanni XXIII pediatria urgenza,#esterni
+035 267 4540,Papa Giovanni XXIII PS segreteria,#esterni
+030 399 5710,Spedali Civili Brescia pediatria,#esterni
+030 399 6433,Spedali Civili Brescia PS pediatrico,#esterni
+030 399 6434,Spedali Civili Brescia PS pediatrico,#esterni
+0332 299231,Del Ponte pediatria,#esterni
+0332 299111,Del Ponte centralino,#esterni
+0332 607275,Cittiglio pediatria,#esterni
+031 5851,Sant Anna Como centralino,#esterni
+0372 405368,Cremona pediatria,#esterni
+0375 281605,Oglio Po pediatria,#esterni
+0376 201452,Carlo Poma Mantova pediatria,#esterni
+0376 721259,Asola pediatria,#esterni
+0364 369555,Esine pediatria coordinatore,#esterni
+0364 369055,Esine pediatria box infermieri,#esterni
+02 6444 3959,Niguarda NPI reparto,#esterni
+02 8184 3067,San Paolo NPI sala medici,#esterni
+02 8184 4135,San Paolo NPI responsabile reparto,#esterni
+02 8184 400,San Paolo NPI medico di guardia,#esterni
+039 233 3519,San Gerardo NPI infermeria,#esterni
+0332 299250,Del Ponte NPI reparto,#esterni
+030 399 5726,Spedali Civili Brescia NPI,#esterni
+030 399 5724,Spedali Civili Brescia NPI,#esterni
+0382 380426,Mondino Pavia segreteria,#esterni
+02 5503 4400,Policlinico NPIA Polo Via Pace,#esterni
+02 5503 8130,Policlinico NPIA Corso XXII Marzo,#esterni
+02 5503 8118,Policlinico NPIA Viale Puglie,#esterni
+02 6363 4965,Fatebenefratelli NPIA Corso Plebisciti,#esterni
+02 6363 4370,Fatebenefratelli NPIA Via Cilea,#esterni
+02 6363 4861,Fatebenefratelli NPIA Via Erlembardo,#esterni
+02 6363 4561,Fatebenefratelli NPIA Via Adriano,#esterni
+02 3904 4119,Fatebenefratelli NPIA Via Aldini,#esterni
+02 6363 4117,Fatebenefratelli NPIA Via Sanzio,#esterni
+02 6444 5448,Niguarda NPIA Via Cherasco,#esterni
+02 6444 5206,Niguarda NPIA Via Ippocrate,#esterni
+02 6444 5566,Niguarda laboratorio spermiogramma,#esterni
+02 6363 5811,Buzzi ritiro referti laboratorio,#esterni
+02 6363 1,Macedonio Melloni centralino,#esterni
+02 61911 3067,Auxologico laboratorio analisi,#esterni
+02 61911 2424,Auxologico laboratorio analisi,#esterni
+02 61911 2410,Auxologico laboratorio analisi,#esterni
+02 6444 1,Niguarda centralino,#esterni
+035 267 111,Papa Giovanni XXIII centralino,#esterni
+030 399 1,Spedali Civili Brescia centralino,#esterni
