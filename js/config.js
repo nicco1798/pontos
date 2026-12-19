@@ -7,7 +7,7 @@ const AGGIUNTE_URL = 'https://script.google.com/macros/s/AKfycbxaXQs1tNvx7BTPq0e
 
 // true = il modulo chiede anche un codice di accesso (da impostare nello script, vedi README).
 // Serve a evitare che persone esterne aggiungano numeri, dato che il sito è pubblico.
-const RICHIEDI_CODICE = false;
+const RICHIEDI_CODICE = true;
 
 // Usato solo se AGGIUNTE_URL è vuoto: indirizzo che riceve le proposte via email.
 // ATTENZIONE: la repository è pubblica, quindi questo indirizzo sarà visibile a chiunque.
