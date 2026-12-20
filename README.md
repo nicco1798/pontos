@@ -38,6 +38,43 @@ assets/logo.svg      logo Pontos
 7. Fai commit/push del file aggiornato: il sito online si aggiorna da solo in pochi
    minuti, senza toccare nient'altro.
 
+### Ricerca intelligente e sinonimi nascosti
+
+La barra di ricerca cerca tra i nomi di ogni numero, i nomi dei suoi tag e i suoi sinonimi:
+
+- **Più parole**, in qualsiasi ordine: "reparto capo" trova "Capo reparto". Le parole possono
+  stare anche in nomi diversi dello stesso numero ("neonatologia circolo").
+- **Parole parziali**: "anes" trova "Anestesista" (da 3 lettere in poi anche a metà parola;
+  con 1-2 lettere si cerca solo l'inizio delle parole).
+- **Piccoli errori di battitura**: "anestesita", "anestesitsa" (lettere scambiate) o
+  "radiolgia" funzionano. Si tollera 1 errore per le parole di 4-7 lettere e 2 per quelle di
+  8 o più; sotto le 4 lettere non si tollera nessun errore. Sulle parole corte la prima
+  lettera deve essere giusta.
+- **Corrispondenze simili solo se serve**: se esiste almeno un risultato esatto, i risultati
+  "simili ma con errore" non vengono mostrati (scrivendo "pedi" compare Pediatria, non
+  Medicina). Se non c'è nulla di esatto, compaiono i più simili con l'avviso "Nessuna
+  corrispondenza esatta per «…»: ecco i risultati più simili."
+- **Parole attaccate o staccate**: "prontosoccorso" trova "Pronto soccorso".
+- **Cifre**: scrivendo almeno 3 cifre si cerca anche tra i numeri di telefono, per scoprire
+  a chi appartiene un numero ("2345").
+- I risultati sono ordinati per **pertinenza**: prima i nomi uguali o che iniziano come ciò
+  che hai scritto, poi gli altri.
+
+**Sinonimi nascosti.** In `data.csv` puoi aggiungere a ogni numero parole alternative con cui
+deve essere trovato, che però **non vengono mai mostrate** sulla scheda. Si scrivono in una
+cella che inizia con `~`; più sinonimi nella stessa cella si separano con `;`:
+
+```
+0221008100,Coordinatore infermieristico,~caposala;capo sala
+0221006789,Pronto soccorso,Triage,~PS;p.s.
+```
+
+Qui scrivendo "caposala" (o "capo sala", o "capo sala" con un errore) compare "Coordinatore
+infermieristico", ma la scheda mostra solo il suo nome vero. Puoi usare più celle `~` oppure
+una sola con i `;`, come preferisci. I sinonimi valgono anche per le sigle (`~PS`, `~TIN`) e
+non servono per le maiuscole o gli accenti, che la ricerca ignora già. A parità di pertinenza
+un nome vero viene prima di un sinonimo.
+
 ### Numeri di altri ospedali e centri di riferimento (tag)
 
 Per segnalare un numero che non è interno, aggiungi in una qualsiasi delle colonne
@@ -53,7 +90,27 @@ sotto la barra di ricerca (e in rubrica) compaiono i filtri **Tutti / Interni /
 Esterni / Centri di riferimento**; "Interni" sono i numeri senza nessuno dei due tag.
 Scegliendo un filtro senza scrivere nulla nella ricerca si vede l'elenco di quella
 categoria. Scrivere "esterno" nella barra di ricerca trova comunque i numeri con
-quel tag. Gli altri tag, scritti con `#`, vengono mostrati come badge così come sono.
+quel tag.
+
+**Tag personalizzati (#NPI, #DH, #PS, #pedia, …):** puoi usare qualsiasi altro tag scritto
+con `#`. Per ognuno il sito crea **in automatico** un badge sulla scheda e un pulsante di
+filtro accanto a Tutti / Interni / Esterni (in ordine alfabetico), senza dover configurare
+nulla: basta scrivere il tag nel `data.csv`.
+
+- Il nome mostrato è quello che scrivi: `#NPI` → **NPI**, `#DH` → **DH**; se lo scrivi tutto
+  minuscolo viene messa la maiuscola iniziale (`#pedia` → **Pedia**); trattini e underscore
+  diventano spazi (`#pronto-soccorso` → **Pronto soccorso**).
+- `#NPI` e `#npi` sono lo stesso tag: se compare scritto in modi diversi, ovunque viene
+  mostrata la prima grafia trovata nel file.
+- "Interni" sono i numeri senza i tag `#esterno` e `#riferimento`: un numero `#NPI` è quindi
+  sia tra gli Interni sia nel filtro NPI. Il pulsante "Interni" compare solo se nel file ci
+  sono anche numeri esterni.
+- Se nessun numero ha un tag, la barra dei filtri non viene mostrata.
+- **Colori:** ogni tag ha un colore suo, usato per il badge sulla scheda, per il puntino nel
+  filtro e per le etichette del modulo "Inserisci numero". `#esterno` è ambra e
+  `#riferimento` è azzurro; gli altri ricevono un colore dall'elenco in modo stabile (lo
+  stesso tag ha sempre lo stesso colore) e senza ripetizioni finché ci sono colori liberi
+  (8 per i tag personalizzati; oltre, i colori si ripetono).
 
 ### Data di ultimo aggiornamento
 
@@ -163,9 +220,15 @@ Da sapere:
 **Protezioni contro gli abusi** (il sito è pubblico, quindi chiunque ne conosca l'indirizzo
 può provare a scrivere):
 
-- lo script ricontrolla tutto lato server: numero valido, nome ripulito, solo le etichette
-  elencate in `ETICHETTE_AMMESSE` (in cima a `Code.gs`: se crei una nuova etichetta e vuoi
-  che gli utenti possano scegliere anche quella, aggiungila lì);
+- lo script ricontrolla tutto lato server: numero valido, nome ripulito e solo etichette già
+  esistenti. Oltre a `esterno` e `riferimento` (in `ETICHETTE_AMMESSE`, in cima a `Code.gs`),
+  lo script può leggere da solo le etichette usate nel tuo `data.csv` (#NPI, #DH, …): in
+  `Code.gs` scrivi in `DATA_CSV_URL` l'indirizzo pubblico del file, ad esempio
+  `https://nomeutente.github.io/nome-repo/data.csv`. Le nuove etichette diventano
+  selezionabili nel modulo dopo qualche minuto dalla pubblicazione del `data.csv`.
+  Se modifichi `Code.gs`: salva, esegui di nuovo la funzione `inizializza` (Google chiede
+  un permesso in più per leggere il file online), poi *Gestisci deployment → modifica →
+  Nuova versione → Esegui il deployment*;
 - massimo 30 aggiunte all'ora e 500 righe in totale (modificabili in `Code.gs`);
 - un campo invisibile blocca molti programmi automatici;
 - **codice di accesso (consigliato)**: nello script apri *Impostazioni progetto →
@@ -180,6 +243,39 @@ copiare a mano.
 Nota: se il servizio Google non risponde, la rubrica continua a funzionare con `data.csv`
 e in fondo alla pagina compare l'avviso che i numeri aggiunti dagli utenti non sono
 disponibili.
+
+### Segnalare un numero errato
+
+Su ogni scheda, al posto del vecchio pulsante "copia", c'è una **bandierina**. Toccandola si
+apre un fumetto con tre opzioni da spuntare — *Nome errato*, *Numero errato*, *Etichetta
+errata* — e un piccolo spazio per scrivere. Serve il servizio Google già configurato (se
+`AGGIUNTE_URL` è vuoto la bandierina non compare e resta il pulsante di copia).
+
+- La segnalazione finisce nella scheda **Segnalazioni** del Foglio Google: numero, nome,
+  motivi, note, quante persone l'hanno segnalato, data dell'ultima e **Stato**.
+- Finché lo Stato è `aperta` (o vuoto), la scheda di quel numero mostra per tutti un punto
+  esclamativo rosso e la scritta "Segnalato come possibile errore (…): in attesa di
+  verifica". Nel fumetto l'utente vede subito il ringraziamento e il segnale compare
+  anche sul suo schermo.
+- Più segnalazioni sullo stesso numero e stesso nome si **uniscono in una sola riga**
+  (il contatore sale, i motivi e le note si sommano): il foglio resta ordinato anche se
+  qualcuno insiste.
+- **Le note scritte dagli utenti le vedi solo tu nel foglio**: sul sito pubblico compaiono
+  solo il punto esclamativo e i motivi spuntati.
+- **Come chiudere una segnalazione dopo la verifica:** correggi il numero (in `data.csv`,
+  oppure nella scheda *Aggiunte* se l'ha aggiunto un utente) e nella riga della segnalazione
+  scrivi `risolta` nella colonna **Stato** (oppure cancella la riga): il segnale sparisce
+  subito per tutti. Una nuova segnalazione sullo stesso numero crea una riga nuova.
+- Limiti anti-abuso (modificabili in `Code.gs`): 60 segnalazioni all'ora e 500 righe in
+  totale. Le segnalazioni **non richiedono il codice di accesso**: sono innocue (mettono solo
+  un segnale che puoi togliere in un attimo) e chiedere il codice a ogni segnalazione le
+  scoraggerebbe.
+- Il collegamento tra segnalazione e scheda si basa su numero + prima etichetta (il nome):
+  se modifichi il nome di un numero segnalato, la segnalazione non si aggancia più alla
+  scheda e il segnale sparisce da sé.
+- Se aggiorni `Code.gs`: incolla il nuovo codice, **rimetti il tuo `DATA_CSV_URL`**, esegui
+  `inizializza` (crea la scheda Segnalazioni) e poi *Gestisci deployment → modifica → Nuova
+  versione → Esegui il deployment*.
 
 **Perché CSV e non il file Excel direttamente:** ho scelto questo formato perché è il
 più semplice da mantenere (si esporta da Excel con un clic), pesa pochissimo e il sito
