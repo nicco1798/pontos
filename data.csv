@@ -29,7 +29,7 @@
 2308,DEXA 1
 2772,DEXA 2
 2244,dermatologia,#ambulatori
-61513, ambulatorio emostasi#ambulatori
+61513, ambulatorio emostasi,#ambulatori
 
 
 
@@ -156,7 +156,7 @@
 4277, Studio responsabile chirurgia ,#CH pediatrica
 61757, Chirurgo pediatrico di guardia,#CH pediatrica,#CICALINO
 61649, Chirurgo di reparto,#CH pediatrica,#CICALINO
-4392, Ambulatorio chirurgia ,#CH pediatrica#ambulatori
+4392, Ambulatorio chirurgia ,#CH pediatrica,#ambulatori
 4226, Studio ch pediatrici 1,#CH pediatrica
 4251, Studio ch pediatrici 2 ,#CH pediatrica
 4301, Coordinatore sala operatoria,~caposala sala operatoria,#CH pediatrica
