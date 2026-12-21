@@ -48,6 +48,7 @@
     }).join('');
   }
 
-  setupFilters(filtersEl, entries, render);
+  const getFilter = setupFilters(filtersEl, entries, render);
+  setupReports(listEl, entries, () => render(getFilter()));
   render('all');
 })();

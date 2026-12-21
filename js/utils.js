@@ -1,6 +1,9 @@
 // Pontos — funzioni condivise tra le pagine
 const DATA_URL = 'data.csv';
 
+// Versione dei file (compare piccola in fondo alle pagine: serve a controllare che siano aggiornati tutti)
+const PONTOS_VERSION = '2026-12-20.2';
+
 // Tag riconosciuti (si scrivono nel CSV con il cancelletto, es. #esterno).
 // Ogni tag può avere più grafie equivalenti; i tag sconosciuti vengono mostrati così come sono.
 const TAG_DEFS = {
@@ -164,7 +167,7 @@ async function loadData() {
     });
   }
   unifyTagNames(entries);
-  assignTagHues(entries);
+  assignTagColors(entries);
   const reports = base.reports.concat(extra && extra.data ? extra.data.reports : []);
   applyReports(entries, reports);
   return { entries, updated: base.updated, extraError: !!(extra && extra.error) };
@@ -234,12 +237,19 @@ function unifyTagNames(entries) {
   entries.forEach(e => e.tags.forEach(t => { t.name = names[t.key]; }));
 }
 
-// Colori dei tag: ogni tag ha una tonalità (hue) sua. Esterno e Centro di riferimento hanno colori fissi;
-// gli altri ne ricevono uno dall'elenco, in modo stabile (stesso tag = stesso colore) e senza ripetizioni
-// finché ci sono tonalità libere.
-const FIXED_HUES = { esterno: 38, riferimento: 215 };
-const CUSTOM_HUES = [12, 335, 295, 255, 190, 165, 105, 62];
-let TAG_HUES = {};
+// Colori dei tag: ogni tag ha un colore suo {h: tonalità, s: saturazione, l: luminosità}.
+// Esterno e Centro di riferimento hanno colori fissi; gli altri ne ricevono uno da una tavolozza di
+// 20 colori (10 tonalità x 2 intensità, una chiara e una più vivace), in modo stabile (stesso tag =
+// stesso colore) e senza ripetizioni finché ci sono colori liberi: oltre 22 tag in totale si ripetono.
+const FIXED_COLORS = {
+  esterno: { h: 38, s: 72, l: 70 },
+  riferimento: { h: 215, s: 75, l: 72 }
+};
+const CUSTOM_HUES = [66, 93, 120, 147, 174, 250, 278, 306, 334, 2];
+const CUSTOM_TONES = [{ s: 62, l: 87 }, { s: 80, l: 75 }];
+const CUSTOM_PALETTE = [];
+CUSTOM_TONES.forEach(tone => CUSTOM_HUES.forEach(h => CUSTOM_PALETTE.push({ h: h, s: tone.s, l: tone.l })));
+let TAG_COLORS = {};
 
 function hashKey(str) {
   let h = 5381;
@@ -247,27 +257,30 @@ function hashKey(str) {
   return h;
 }
 
-function assignTagHues(entries) {
+function assignTagColors(entries) {
   const keys = [];
   entries.forEach(e => e.tags.forEach(t => { if (!keys.includes(t.key)) keys.push(t.key); }));
   keys.sort();
-  const hues = {};
+  const colors = {};
   const used = new Set();
-  keys.forEach(k => { if (FIXED_HUES[k] !== undefined) hues[k] = FIXED_HUES[k]; });
-  keys.filter(k => FIXED_HUES[k] === undefined).forEach(k => {
-    let i = hashKey(k) % CUSTOM_HUES.length;
-    for (let step = 0; step < CUSTOM_HUES.length && used.has(i); step++) i = (i + 1) % CUSTOM_HUES.length;
+  keys.forEach(k => { if (FIXED_COLORS[k]) colors[k] = FIXED_COLORS[k]; });
+  keys.filter(k => !FIXED_COLORS[k]).forEach(k => {
+    let i = hashKey(k) % CUSTOM_PALETTE.length;
+    for (let step = 0; step < CUSTOM_PALETTE.length && used.has(i); step++) i = (i + 1) % CUSTOM_PALETTE.length;
     used.add(i);
-    hues[k] = CUSTOM_HUES[i];
+    colors[k] = CUSTOM_PALETTE[i];
   });
-  TAG_HUES = hues;
-  entries.forEach(e => e.tags.forEach(t => { t.hue = hues[t.key]; }));
+  TAG_COLORS = colors;
+  entries.forEach(e => e.tags.forEach(t => { t.color = colors[t.key]; }));
 }
 
-function tagHue(key) {
-  if (TAG_HUES[key] !== undefined) return TAG_HUES[key];
-  if (FIXED_HUES[key] !== undefined) return FIXED_HUES[key];
-  return CUSTOM_HUES[hashKey(key) % CUSTOM_HUES.length];
+function tagColor(key) {
+  return TAG_COLORS[key] || FIXED_COLORS[key] || CUSTOM_PALETTE[hashKey(key) % CUSTOM_PALETTE.length];
+}
+
+// Stile in linea con il colore di un tag, usato dal CSS (--h --s --l)
+function colorStyle(c) {
+  return '--h:' + Number(c.h) + ';--s:' + Number(c.s) + '%;--l:' + Number(c.l) + '%';
 }
 
 function hasTag(entry, key) {
@@ -466,8 +479,8 @@ function resultCardHTML(entry, query) {
       (isMatch ? highlight(l, q) : escapeHtml(l)) + '</span>';
   }).join('');
   const tags = entry.tags.map(t =>
-    '<span class="tag tag-' + escapeHtml(t.key.replace(/[^a-z0-9]+/g, '-')) + '" style="--h:' +
-      (Number(t.hue) || tagHue(t.key)) + '">' + escapeHtml(t.name) + '</span>'
+    '<span class="tag tag-' + escapeHtml(t.key.replace(/[^a-z0-9]+/g, '-')) + '" style="' +
+      colorStyle(t.color || tagColor(t.key)) + '">' + escapeHtml(t.name) + '</span>'
   ).join('');
 
   // pulsante di segnalazione (se è attivo il servizio) oppure, in alternativa, copia del numero
@@ -524,8 +537,8 @@ function filterList(entries) {
   const list = [{ key: 'all', label: 'Tutti' }];
   const external = entries.filter(isExternal).length;
   if (external > 0 && external < entries.length) list.push({ key: 'interni', label: 'Interni' });
-  if (entries.some(e => hasTag(e, 'esterno'))) list.push({ key: 'tag:esterno', label: 'Esterni', hue: tagHue('esterno') });
-  if (entries.some(e => hasTag(e, 'riferimento'))) list.push({ key: 'tag:riferimento', label: 'Centri di riferimento', hue: tagHue('riferimento') });
+  if (entries.some(e => hasTag(e, 'esterno'))) list.push({ key: 'tag:esterno', label: 'Esterni', color: tagColor('esterno') });
+  if (entries.some(e => hasTag(e, 'riferimento'))) list.push({ key: 'tag:riferimento', label: 'Centri di riferimento', color: tagColor('riferimento') });
 
   const custom = {};
   entries.forEach(e => e.tags.forEach(t => {
@@ -533,7 +546,7 @@ function filterList(entries) {
   }));
   Object.keys(custom)
     .sort((a, b) => custom[a].localeCompare(custom[b], 'it'))
-    .forEach(k => list.push({ key: 'tag:' + k, label: custom[k], hue: tagHue(k) }));
+    .forEach(k => list.push({ key: 'tag:' + k, label: custom[k], color: tagColor(k) }));
   return list;
 }
 
@@ -550,8 +563,8 @@ function setupFilters(container, entries, onChange) {
 
   container.hidden = false;
   container.innerHTML = available.map(f =>
-    '<button type="button" class="filter-btn' + (f.hue !== undefined ? ' filter-tag' : '') + '"' +
-      (f.hue !== undefined ? ' style="--h:' + Number(f.hue) + '"' : '') +
+    '<button type="button" class="filter-btn' + (f.color ? ' filter-tag' : '') + '"' +
+      (f.color ? ' style="' + colorStyle(f.color) + '"' : '') +
       ' data-filter="' + escapeHtml(f.key) + '" aria-pressed="' + (f.key === current) + '">' +
       escapeHtml(f.label) + '</button>'
   ).join('');
@@ -584,9 +597,9 @@ function showLastUpdate(updated) {
 // Etichette disponibili: quelle già previste (Esterno, Centro di riferimento)
 // più tutte quelle già usate nel data.csv. Nessuna etichetta nuova può essere creata dagli utenti.
 function availableTags(entries) {
-  const list = Object.entries(TAG_DEFS).map(([key, def]) => ({ key: key, name: def.name, hue: tagHue(key) }));
+  const list = Object.entries(TAG_DEFS).map(([key, def]) => ({ key: key, name: def.name, color: tagColor(key) }));
   entries.forEach(e => e.tags.forEach(t => {
-    if (!list.some(x => x.key === t.key)) list.push({ key: t.key, name: t.name, hue: tagHue(t.key) });
+    if (!list.some(x => x.key === t.key)) list.push({ key: t.key, name: t.name, color: tagColor(t.key) });
   }));
   return list;
 }
@@ -608,6 +621,7 @@ function tagToCsv(tag) {
 // Data di aggiornamento + eventuale avviso se i numeri aggiunti dagli utenti non sono raggiungibili
 function showFooterInfo(data) {
   showLastUpdate(data.updated);
+  showVersion();
   const warn = document.getElementById('data-warning');
   if (!warn) return;
   if (data.extraError) {
@@ -717,7 +731,10 @@ function setupReports(container, entries, rerender) {
     } catch (e) {
       err.textContent = (e.name === 'TypeError' || e.name === 'SyntaxError')
         ? 'Non sono riuscito a contattare il servizio. Riprova tra poco.'
-        : e.message;
+        : (e.message === 'Codice di accesso non valido.'
+            // la vecchia versione dello script Google trattava ogni invio come un nuovo numero
+            ? 'Il servizio Google non è ancora aggiornato per le segnalazioni: avvisa il referente della rubrica.'
+            : e.message);
       err.hidden = false;
       sendBtn.disabled = false;
       sendBtn.textContent = 'Invia segnalazione';
@@ -745,3 +762,11 @@ function setupReports(container, entries, rerender) {
     if (ev.key === 'Escape' && open) close(true);
   });
 }
+
+// Piccola scritta con la versione dei file, in fondo alla pagina
+function showVersion() {
+  const el = document.getElementById('app-version');
+  if (el) el.textContent = 'versione ' + PONTOS_VERSION;
+}
+
+if (typeof document !== 'undefined') showVersion();

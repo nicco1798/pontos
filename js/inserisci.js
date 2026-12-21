@@ -6,6 +6,7 @@
   const honeypotEl = document.getElementById('f-website');
   const fieldCode = document.getElementById('field-code');
   const tagBox = document.getElementById('tag-options');
+  const tagsNote = document.getElementById('tags-note');
   const errNumber = document.getElementById('err-number');
   const errName = document.getElementById('err-name');
   const errCode = document.getElementById('err-code');
@@ -49,20 +50,35 @@
   }
   fieldCode.hidden = !needCode;
 
-  // Carico la rubrica per conoscere le etichette esistenti e riconoscere i numeri già presenti.
-  // Se il caricamento fallisce il modulo funziona comunque con le etichette di base.
+  // Le etichette di base compaiono subito; quelle già usate nel data.csv (#NPI, #DH, ...)
+  // si aggiungono appena la rubrica è stata letta.
   let entries = [];
-  try {
-    const data = await loadData();
-    entries = data.entries;
-    showFooterInfo(data);
-  } catch (err) { /* nessun problema: si prosegue senza */ }
+  let tags = availableTags(entries);
 
-  const tags = availableTags(entries);
-  tagBox.innerHTML = tags.map(t =>
-    '<label class="tag-choice"><input type="checkbox" class="sr-only" name="tag" value="' +
-      escapeHtml(t.key) + '"><span>' + escapeHtml(t.name) + '</span></label>'
-  ).join('');
+  function renderTags(checkedKeys) {
+    tagBox.innerHTML = tags.map(t =>
+      '<label class="tag-choice" style="' + colorStyle(t.color) + '"><input type="checkbox" class="sr-only" name="tag" value="' +
+        escapeHtml(t.key) + '"' + (checkedKeys.includes(t.key) ? ' checked' : '') + '><span>' + escapeHtml(t.name) + '</span></label>'
+    ).join('');
+  }
+  renderTags([]);
+
+  // La lettura della rubrica avviene in sottofondo (parte in fondo al file): il modulo è già utilizzabile
+  async function caricaRubrica() {
+    try {
+      const data = await loadData();
+      entries = data.entries;
+      showFooterInfo(data);
+      const checked = [...tagBox.querySelectorAll('input:checked')].map(i => i.value);
+      tags = availableTags(entries);
+      renderTags(checked);
+      updateDuplicateNote();
+    } catch (err) {
+      // il modulo funziona comunque, ma avviso che mancano le etichette personalizzate
+      tagsNote.textContent = 'Non sono riuscito a leggere le etichette della rubrica: ricarica la pagina per vedere anche quelle personalizzate.';
+      tagsNote.hidden = false;
+    }
+  }
 
   function selectedTags() {
     const keys = [...tagBox.querySelectorAll('input:checked')].map(i => i.value);
@@ -286,4 +302,6 @@
 
   btnNew.addEventListener('click', resetForm);
   btnAgain.addEventListener('click', resetForm);
+
+  caricaRubrica();
 })();

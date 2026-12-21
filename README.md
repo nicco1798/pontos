@@ -38,6 +38,17 @@ assets/logo.svg      logo Pontos
 7. Fai commit/push del file aggiornato: il sito online si aggiorna da solo in pochi
    minuti, senza toccare nient'altro.
 
+### Controllare che i file siano aggiornati
+
+In fondo a ogni pagina compare, molto piccola, la scritta **versione AAAA-MM-GG.n**. Dopo aver
+caricato i file su GitHub, se la scritta non cambia vuol dire che il browser sta ancora usando
+una copia vecchia: attendi un paio di minuti e ricarica la pagina senza usare la cache
+(**Ctrl+F5** sul computer; sul telefono chiudi e riapri la scheda). Le pagine caricano i
+file con un numero di versione per evitare che il browser mescoli file vecchi e nuovi.
+Quando aggiorni il sito carica **tutti** i file della cartella (tranne `data.csv` e
+`js/config.js`, che contengono i tuoi dati e le tue impostazioni): se ne dimentichi qualcuno
+le pagine possono funzionare in modo diverso l'una dall'altra.
+
 ### Ricerca intelligente e sinonimi nascosti
 
 La barra di ricerca cerca tra i nomi di ogni numero, i nomi dei suoi tag e i suoi sinonimi:
@@ -108,9 +119,11 @@ nulla: basta scrivere il tag nel `data.csv`.
 - Se nessun numero ha un tag, la barra dei filtri non viene mostrata.
 - **Colori:** ogni tag ha un colore suo, usato per il badge sulla scheda, per il puntino nel
   filtro e per le etichette del modulo "Inserisci numero". `#esterno` è ambra e
-  `#riferimento` è azzurro; gli altri ricevono un colore dall'elenco in modo stabile (lo
-  stesso tag ha sempre lo stesso colore) e senza ripetizioni finché ci sono colori liberi
-  (8 per i tag personalizzati; oltre, i colori si ripetono).
+  `#riferimento` è azzurro; gli altri ricevono un colore da una tavolozza di **20 colori**
+  (10 tonalità, ognuna in versione chiara e in versione più vivace). Il colore è stabile (lo
+  stesso tag ha sempre lo stesso colore) e non si ripete finché ci sono colori liberi, cioè
+  fino a 22 tag in totale; oltre, i colori si riutilizzano. Il nome del tag è sempre scritto
+  nel badge, quindi il colore non è l'unico modo per riconoscerlo.
 
 ### Data di ultimo aggiornamento
 
@@ -273,6 +286,9 @@ errata* — e un piccolo spazio per scrivere. Serve il servizio Google già conf
 - Il collegamento tra segnalazione e scheda si basa su numero + prima etichetta (il nome):
   se modifichi il nome di un numero segnalato, la segnalazione non si aggancia più alla
   scheda e il segnale sparisce da sé.
+- **Se la segnalazione risponde "Codice di accesso non valido"** (o il sito scrive che il
+  servizio Google non è aggiornato), nello script Google c'è ancora la **versione vecchia** di
+  `Code.gs`, che tratta ogni invio come un nuovo numero: aggiornalo come qui sotto.
 - Se aggiorni `Code.gs`: incolla il nuovo codice, **rimetti il tuo `DATA_CSV_URL`**, esegui
   `inizializza` (crea la scheda Segnalazioni) e poi *Gestisci deployment → modifica → Nuova
   versione → Esegui il deployment*.
