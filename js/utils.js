@@ -2,7 +2,7 @@
 const DATA_URL = 'data.csv';
 
 // Versione dei file (compare piccola in fondo alle pagine: serve a controllare che siano aggiornati tutti)
-const PONTOS_VERSION = '2026-12-20.2';
+const PONTOS_VERSION = '2026-12-21.1';
 
 // Tag riconosciuti (si scrivono nel CSV con il cancelletto, es. #esterno).
 // Ogni tag può avere più grafie equivalenti; i tag sconosciuti vengono mostrati così come sono.
@@ -170,7 +170,17 @@ async function loadData() {
   assignTagColors(entries);
   const reports = base.reports.concat(extra && extra.data ? extra.data.reports : []);
   applyReports(entries, reports);
-  return { entries, updated: base.updated, extraError: !!(extra && extra.error) };
+  // informazioni sullo script Google: se la risposta non contiene la riga "#servizio" lo script è una versione vecchia
+  const serviceOk = !!(extra && extra.data);
+  const service = serviceOk ? extra.data.service : null;
+  return {
+    entries,
+    updated: base.updated,
+    extraError: !!(extra && extra.error),
+    serviceOld: serviceOk && !service,
+    serviceVersion: service ? service.version : '',
+    serviceTags: service && service.tags.length ? service.tags : null
+  };
 }
 
 function parseData(text) {
@@ -180,9 +190,18 @@ function parseData(text) {
   //   "#aggiornamento,gg/mm/aaaa"                       data di ultimo aggiornamento
   //   "#segnalazione,numero,nome,motivi,conteggio"      numero segnalato come possibile errore (dal servizio)
   let updated = '';
+  let service = null;
   const reports = [];
   rows = rows.filter(r => {
     const first = normalize(r[0]);
+    if (first.startsWith('#servizio')) {
+      // "#servizio,versione,etichette;ammesse": informazioni sullo script Google
+      service = {
+        version: (r[1] || '').trim(),
+        tags: (r[2] || '').split(';').map(x => normalize(x).replace(/[-_\s]+/g, ' ')).filter(Boolean)
+      };
+      return false;
+    }
     if (first.startsWith('#aggiornamento')) {
       updated = formatUpdated(r[1]);
       return false;
@@ -227,7 +246,7 @@ function parseData(text) {
     })
     .filter(e => e.number && e.labels.length);
 
-  return { entries, updated, reports };
+  return { entries, updated, reports, service };
 }
 
 // Se lo stesso tag è scritto in modi diversi (#NPI e #npi) mostro ovunque la prima grafia incontrata
@@ -604,6 +623,18 @@ function availableTags(entries) {
   return list;
 }
 
+// Etichette da offrire nel modulo: se lo script Google comunica l'elenco di quelle consentite,
+// si mostrano solo queste (così il modulo non propone mai ciò che lo script rifiuterebbe)
+function formTags(entries, serviceTags) {
+  const all = availableTags(entries);
+  if (!serviceTags || !serviceTags.length) return all;
+  const out = all.filter(t => serviceTags.includes(t.key));
+  serviceTags.forEach(k => {
+    if (!out.some(t => t.key === k)) out.push({ key: k, name: k.charAt(0).toUpperCase() + k.slice(1), color: tagColor(k) });
+  });
+  return out;
+}
+
 // Solo le cifre di un numero (per riconoscere i duplicati a prescindere da spazi e simboli)
 function digitsOf(number) {
   return (number || '').replace(/\D/g, '');
@@ -618,14 +649,17 @@ function tagToCsv(tag) {
   return '#' + tag.key.replace(/\s+/g, '-');
 }
 
-// Data di aggiornamento + eventuale avviso se i numeri aggiunti dagli utenti non sono raggiungibili
+// Data di aggiornamento + eventuali avvisi sul servizio dei numeri aggiunti dagli utenti
 function showFooterInfo(data) {
   showLastUpdate(data.updated);
-  showVersion();
+  showVersion(data);
   const warn = document.getElementById('data-warning');
   if (!warn) return;
   if (data.extraError) {
     warn.textContent = 'I numeri aggiunti dagli utenti non sono disponibili al momento.';
+    warn.hidden = false;
+  } else if (data.serviceOld) {
+    warn.textContent = 'Il servizio Google non è aggiornato all\'ultima versione: segnalazioni ed etichette potrebbero non funzionare.';
     warn.hidden = false;
   } else {
     warn.hidden = true;
@@ -763,10 +797,16 @@ function setupReports(container, entries, rerender) {
   });
 }
 
-// Piccola scritta con la versione dei file, in fondo alla pagina
-function showVersion() {
+// Piccola scritta con la versione dei file (e dello script Google, se è configurato)
+function showVersion(data) {
   const el = document.getElementById('app-version');
-  if (el) el.textContent = 'versione ' + PONTOS_VERSION;
+  if (!el) return;
+  let text = 'versione ' + PONTOS_VERSION;
+  if (data && aggiunteConfigurato()) {
+    if (data.serviceVersion) text += ' · servizio Google ' + data.serviceVersion;
+    else if (data.serviceOld) text += ' · servizio Google: versione vecchia';
+  }
+  el.textContent = text;
 }
 
 if (typeof document !== 'undefined') showVersion();

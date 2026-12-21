@@ -233,15 +233,17 @@ Da sapere:
 **Protezioni contro gli abusi** (il sito è pubblico, quindi chiunque ne conosca l'indirizzo
 può provare a scrivere):
 
-- lo script ricontrolla tutto lato server: numero valido, nome ripulito e solo etichette già
-  esistenti. Oltre a `esterno` e `riferimento` (in `ETICHETTE_AMMESSE`, in cima a `Code.gs`),
-  lo script può leggere da solo le etichette usate nel tuo `data.csv` (#NPI, #DH, …): in
-  `Code.gs` scrivi in `DATA_CSV_URL` l'indirizzo pubblico del file, ad esempio
-  `https://nomeutente.github.io/nome-repo/data.csv`. Le nuove etichette diventano
-  selezionabili nel modulo dopo qualche minuto dalla pubblicazione del `data.csv`.
-  Se modifichi `Code.gs`: salva, esegui di nuovo la funzione `inizializza` (Google chiede
-  un permesso in più per leggere il file online), poi *Gestisci deployment → modifica →
-  Nuova versione → Esegui il deployment*;
+- lo script ricontrolla tutto lato server: numero valido, nome ripulito e solo etichette
+  dell'**elenco fisso** `ETICHETTE_AMMESSE` (in cima a `Code.gs`, riga 19):
+  `const ETICHETTE_AMMESSE = ['esterno', 'riferimento', 'npi', 'dh', 'ps', 'pedia'];`
+  Scrivi le etichette in minuscolo, senza `#`, tra apici e separate da virgole (con più
+  parole usa lo spazio: `'pronto soccorso'`). Il modulo "Inserisci numero" mostra **solo** le
+  etichette di questo elenco, quindi non propone mai ciò che lo script rifiuterebbe. Quando
+  crei una nuova etichetta nel `data.csv` e vuoi che gli utenti possano usarla, aggiungila a
+  questo elenco e crea una nuova versione dello script (vedi sotto). Facoltativo: se scrivi
+  in `DATA_CSV_URL` l'indirizzo pubblico del `data.csv`, lo script aggiunge all'elenco anche
+  le etichette che trova nel file (richiede un permesso in più di Google: di solito conviene
+  lasciarlo vuoto e usare l'elenco fisso);
 - massimo 30 aggiunte all'ora e 500 righe in totale (modificabili in `Code.gs`);
 - un campo invisibile blocca molti programmi automatici;
 - **codice di accesso (consigliato)**: nello script apri *Impostazioni progetto →
@@ -286,12 +288,30 @@ errata* — e un piccolo spazio per scrivere. Serve il servizio Google già conf
 - Il collegamento tra segnalazione e scheda si basa su numero + prima etichetta (il nome):
   se modifichi il nome di un numero segnalato, la segnalazione non si aggancia più alla
   scheda e il segnale sparisce da sé.
-- **Se la segnalazione risponde "Codice di accesso non valido"** (o il sito scrive che il
-  servizio Google non è aggiornato), nello script Google c'è ancora la **versione vecchia** di
-  `Code.gs`, che tratta ogni invio come un nuovo numero: aggiornalo come qui sotto.
-- Se aggiorni `Code.gs`: incolla il nuovo codice, **rimetti il tuo `DATA_CSV_URL`**, esegui
-  `inizializza` (crea la scheda Segnalazioni) e poi *Gestisci deployment → modifica → Nuova
-  versione → Esegui il deployment*.
+
+**Come capire se lo script Google è aggiornato (e cosa fare se non lo è)**
+
+In fondo a ogni pagina del sito, nella riga piccola della versione, compare anche quella dello
+script: `versione 2026-12-21.1 · servizio Google 2026-12-21`. Se invece c'è scritto
+*"servizio Google: versione vecchia"* (e in rosso "Il servizio Google non è aggiornato…"), le
+segnalazioni rispondono "Codice di accesso non valido" e il modulo non accetta le nuove
+etichette: lo script attivo è ancora una versione vecchia. Lo stesso controllo si può fare
+aprendo nel browser `IL-TUO-INDIRIZZO/exec?azione=elenco`: nello script aggiornato la prima
+riga inizia con `#servizio,2026-12-21,…`.
+
+Salvare il codice **non basta**: il sito usa la *versione pubblicata*, che va rinnovata a mano.
+
+1. Foglio Google → **Estensioni → Apps Script**. Seleziona tutto il codice (Ctrl+A), incolla il
+   nuovo `Code.gs` e controlla l'elenco `ETICHETTE_AMMESSE` (riga 19). Salva (Ctrl+S).
+2. In alto a destra: **Esegui il deployment → Gestisci deployment**. Clicca la **matita**
+   accanto al deployment esistente, in *Versione* scegli **Nuova versione** e premi
+   **Esegui il deployment**. **Non** scegliere "Nuovo deployment": creerebbe un indirizzo
+   diverso e il sito continuerebbe a usare quello vecchio.
+3. Controlla che l'indirizzo "App web" mostrato dopo la pubblicazione sia **identico** a quello
+   scritto in `AGGIUNTE_URL` nel file `js/config.js` su GitHub. Se è diverso, copia quello nuovo
+   in `config.js`.
+4. Esegui una volta `inizializza` (crea la scheda *Segnalazioni*, se manca) e ricarica il sito
+   con Ctrl+F5: in fondo alla pagina deve comparire "servizio Google 2026-12-21".
 
 **Perché CSV e non il file Excel direttamente:** ho scelto questo formato perché è il
 più semplice da mantenere (si esporta da Excel con un clic), pesa pochissimo e il sito

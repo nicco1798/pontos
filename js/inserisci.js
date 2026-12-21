@@ -70,7 +70,7 @@
       entries = data.entries;
       showFooterInfo(data);
       const checked = [...tagBox.querySelectorAll('input:checked')].map(i => i.value);
-      tags = availableTags(entries);
+      tags = formTags(entries, data.serviceTags);
       renderTags(checked);
       updateDuplicateNote();
     } catch (err) {
